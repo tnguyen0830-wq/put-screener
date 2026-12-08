@@ -73,6 +73,11 @@ services:
       # biến này trống.
       - key: UW_API_KEY
         sync: false
+      # Công tắc TẠM TẮT, tách khỏi chuyện có key hay không: đặt
+      # UW_ENABLED=false là tắt mọi tính năng UW mà key vẫn nằm yên ở trên,
+      # nên bật lại chỉ là đổi một chữ. Bỏ trống = bật, y hệt trước.
+      - key: UW_ENABLED
+        sync: false
       # tastytrade Open API (earnings, IV rank) - dữ liệu thị trường, không
       # đặt lệnh. Ưu tiên cặp OAuth; cặp USERNAME/PASSWORD chỉ là dự phòng
       # và là mật khẩu môi giới thật. Bỏ trống = tính năng tắt.

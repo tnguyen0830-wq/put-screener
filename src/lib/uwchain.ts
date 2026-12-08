@@ -1,4 +1,4 @@
-import { uwGet, uwConfigured } from './unusualwhales';
+import { uwGet, uwConfigured, uwOffReason } from './unusualwhales';
 import { uwTicker } from './uwgex';
 import { parseOsi } from './cboe';
 import { mapWithLimit } from './maplimit';
@@ -444,7 +444,7 @@ export async function fetchUwChain(
   symbol: string,
   opts: { days?: number; today?: string } = {}
 ): Promise<UwChain> {
-  if (!uwConfigured()) throw new UwChainError('UW_API_KEY chưa được cấu hình');
+  if (!uwConfigured()) throw new UwChainError(uwOffReason() ?? '');
   const ticker = uwTicker(symbol);
   const days = opts.days ?? 60;
   const today = opts.today ?? nyToday();

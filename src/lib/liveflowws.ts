@@ -7,6 +7,7 @@ import {
   type LiveRow,
 } from './liveflow';
 import { RawWebSocket, type Handshake } from './wsraw';
+import { uwPaused } from './unusualwhales';
 
 /**
  * Luồng TỪNG LỆNH KHỚP của Unusual Whales qua WebSocket — nửa "như màn UW"
@@ -140,7 +141,11 @@ export function _setOpener(fn: ((url: string) => any) | null) {
   openSocket = fn ?? ((url) => new RawWebSocket(url));
 }
 
-const key = () => process.env.UW_API_KEY;
+/* Đường WebSocket KHÔNG đi qua `uwGet()`, nên công tắc tạm tắt phải được
+   đọc riêng ở đây — nếu không, `UW_ENABLED=false` vẫn để Live Flow mở một
+   kết nối trả phí. `key()` trả undefined khi đang tắt, nên cả hai chốt sẵn
+   có (dòng `connect()` và `wsSnapshot()`) tự động đúng mà không phải sửa. */
+const key = () => (uwPaused() ? undefined : process.env.UW_API_KEY);
 const clip = (s: string) => redactKey(s.length > FRAME_CLIP ? `${s.slice(0, FRAME_CLIP)}…` : s, key());
 
 function recordHandshake(ws: any) {

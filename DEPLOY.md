@@ -535,6 +535,43 @@ trả lời. Năm dòng đáng đọc, theo thứ tự:
 Gửi nguyên khối JSON đó cho Claude; tính năng viết theo cái đo được, không
 theo tài liệu.
 
+## Tạm tắt Unusual Whales (ngừng trả tiền) mà không xoá gì
+
+Chủ app ngừng trả tiền UW tháng 12/2026 và muốn **tạm bỏ, không xoá** — lúc
+nào cần thì mở lại.
+
+**Cách tắt (một dòng trên Render):**
+
+```
+UW_ENABLED = false
+```
+
+Giữ nguyên `UW_API_KEY` ở chỗ cũ. Bật lại = xoá `UW_ENABLED` (hoặc đặt
+`true`); không phải đi tìm lại key.
+
+**Vì sao có công tắc riêng thay vì chỉ xoá key.** Xoá key cũng tắt được —
+**đo 2026-12-08**: cả năm route UW trả `configured: false`, không gọi UW lần
+nào, không một lỗi runtime. Nhưng với một lần tắt TẠM thì nó dở ở hai chỗ:
+mở lại phải tìm lại key, và màn hình đọc thành *"quên cấu hình"* chứ không
+phải *"đã tắt có chủ ý"* — hai thứ cần hai hành động ngược nhau.
+
+**Những gì tắt theo** (tất cả đều là tính năng UW, không ảnh hưởng tab khác):
+
+| Tắt | Vẫn chạy bình thường |
+|---|---|
+| Insider Trade → Congress, Options Flow, Dark Pool, Live Flow | Insider Trade → **Insiders** (SEC Form 4, miễn phí) |
+| Mức GEX đối chiếu của UW | GEX của chính app (Schwab → CBOE) |
+| Nguồn tin UW ở tab News | RSS, Google News, X |
+| Phần UW trong bề rộng thị trường | Chỉ báo Schwab ($TICK, $VIX…) |
+
+**Hạn mức không bị tiêu khi đang tắt**: `uwGet()` ném lỗi TRƯỚC khi chạm
+mạng, và `liveflowws.ts` (đường WebSocket riêng, không đi qua `uwGet`) đọc
+công tắc nên không mở kết nối. Cả hai có test ghim.
+
+**Một giá trị gõ nhầm không tắt được**: chỉ `false` / `0` / `off` / `no` mới
+tắt. `UW_ENABLED=flase` vẫn là BẬT — một nguồn dữ liệu trả phí không được
+lặng lẽ tắt vì lỗi chính tả.
+
 ## X (Twitter) — đọc tin cho mã đang nắm
 
 **Đo xong ở production ngày 2026-09-19, tầng cảnh báo đã CHẠY THẬT.** X là

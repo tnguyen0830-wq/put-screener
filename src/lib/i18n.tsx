@@ -292,8 +292,8 @@ const DICT: Record<string, Record<Lang, Entry>> = {
   },
   'mm.uwLoading': { vi: 'Đang lấy số của UW…', en: 'Fetching UW\u2019s numbers…' },
   'mm.uwOff': {
-    vi: 'Chưa đặt UW_API_KEY nên không có số UW để so — số của app vẫn đầy đủ.',
-    en: 'UW_API_KEY is not set, so there are no UW numbers to compare — the app\u2019s own numbers are complete.',
+    vi: 'Unusual Whales đang tắt nên không có số UW để so — số của app vẫn đầy đủ.',
+    en: 'Unusual Whales is off, so there are no UW numbers to compare — the app\u2019s own numbers are complete.',
   },
   'mm.uwFailed': {
     vi: (e: string) => `UW không trả được số cho panel này: ${e}`,
@@ -2998,8 +2998,8 @@ const DICT: Record<string, Record<Lang, Entry>> = {
   'ol.kind.flowStrike': { vi: 'Strike luồng quyền chọn (UW)', en: 'Options-flow strike (UW)' },
   'ol.kind.darkpool': { vi: 'Mức giá dark pool (UW)', en: 'Dark-pool level (UW)' },
   'ol.missUwOff': {
-    vi: 'Không có mức Unusual Whales: server chưa cấu hình UW_API_KEY.',
-    en: 'No Unusual Whales levels: UW_API_KEY is not configured on the server.',
+    vi: 'Không có mức Unusual Whales: UW đang tắt trên server.',
+    en: 'No Unusual Whales levels: UW is off on the server.',
   },
   'ol.missUwFlow': {
     vi: 'Không có strike luồng quyền chọn: lượt hỏi Unusual Whales bị lỗi (xem khối Unusual Whales ở trên).',
@@ -3011,8 +3011,8 @@ const DICT: Record<string, Record<Lang, Entry>> = {
   },
   'sf.title': { vi: (n: number) => `Options Flow · ${n} days`, en: (n: number) => `Options Flow · ${n} days` },
   'sf.off': {
-    vi: 'Không có options flow: server chưa cấu hình UW_API_KEY.',
-    en: 'No options flow: UW_API_KEY is not configured on the server.',
+    vi: 'Không có options flow: UW đang tắt trên server.',
+    en: 'No options flow: UW is off on the server.',
   },
   'sf.lead': {
     vi: ([n, c, p]: [number, string, string]) => `${n} alert Unusual Whales (alert đã lọc, không phải từng lệnh) · premium call ${c} · premium put ${p}.`,
@@ -3094,8 +3094,8 @@ const DICT: Record<string, Record<Lang, Entry>> = {
   },
   'uw.loading': { vi: 'Đang tải dữ liệu Unusual Whales cho mã này…', en: 'Loading Unusual Whales data for this symbol…' },
   'uw.off': {
-    vi: 'Không có dữ liệu Unusual Whales: server chưa cấu hình UW_API_KEY, nên Claude chỉ đọc chỉ báo và GEX.',
-    en: 'No Unusual Whales data: UW_API_KEY is not configured, so Claude reads only indicators and GEX.',
+    vi: 'Không có dữ liệu Unusual Whales: UW đang tắt, nên Claude chỉ đọc chỉ báo và GEX.',
+    en: 'No Unusual Whales data: UW is off, so Claude reads only indicators and GEX.',
   },
   'uw.hFlow': { vi: (n: number) => `${n} alert quyền chọn`, en: (n: number) => `${n} options alerts` },
   'uw.hFlowErr': { vi: 'luồng quyền chọn lỗi', en: 'options flow failed' },
@@ -3251,7 +3251,7 @@ const DICT: Record<string, Record<Lang, Entry>> = {
     vi: 'tắt: chưa đặt danh sách tài khoản (X_NEWS_ACCOUNTS / X_NEWS_POLITICS_ACCOUNTS trên Render)',
     en: 'off: no account list (X_NEWS_ACCOUNTS / X_NEWS_POLITICS_ACCOUNTS on Render)',
   },
-  'nw.srcUwNoKey': { vi: 'tắt: chưa đặt UW_API_KEY', en: 'off: UW_API_KEY not set' },
+  'nw.srcUwNoKey': { vi: 'tắt: UW không bật', en: 'off: UW not enabled' },
   'nw.srcOff': { vi: 'tắt', en: 'off' },
   'nw.srcFailed': { vi: 'hỏng, không có lý do', en: 'failed, no reason given' },
   'nw.sourcesNote': {
@@ -3502,8 +3502,8 @@ const DICT: Record<string, Record<Lang, Entry>> = {
     en: 'Members of Congress and their family must disclose stock trades within 30-45 days (the STOCK Act). Amounts are only disclosed as RANGES (e.g. "$1,000,001 - $5,000,000"), never exact figures - that is the law, not a data gap in this app. Data source: Unusual Whales, a paid feature - see the note below if not configured.',
   },
   'cg.notConfigured': {
-    vi: 'Chưa cấu hình UW_API_KEY trên Render. Tính năng này cần khoá API trả phí của Unusual Whales.',
-    en: 'UW_API_KEY is not set on Render. This feature needs a paid Unusual Whales API key.',
+    vi: 'Unusual Whales đang tắt — đây là nguồn dữ liệu TRẢ PHÍ. Bật lại trên Render: đặt UW_API_KEY và bỏ UW_ENABLED=false. Mọi tab khác không dùng UW nên vẫn đầy đủ.',
+    en: 'Unusual Whales is off \u2014 it is a PAID data source. To turn it back on in Render: set UW_API_KEY and clear UW_ENABLED=false. Every other tab runs without UW and is unaffected.',
   },
   'cg.lastRun': {
     vi: (at: number) => `Đồng bộ lần cuối: ${new Date(at).toLocaleString('vi-VN')}`,
@@ -3663,8 +3663,8 @@ const DICT: Record<string, Record<Lang, Entry>> = {
 
   /* ---- Options Flow (Unusual Whales) ---- */
   'lf.notConfigured': {
-    vi: 'Chưa có UW_API_KEY nên Live Flow tắt — tab này đọc luồng alert quyền chọn của Unusual Whales.',
-    en: 'No UW_API_KEY, so Live Flow is off — this tab reads the Unusual Whales options alert feed.',
+    vi: 'Live Flow đang tắt — tab này đọc luồng alert quyền chọn TRẢ PHÍ của Unusual Whales. Bật lại: đặt UW_API_KEY và bỏ UW_ENABLED=false trên Render.',
+    en: 'Live Flow is off \u2014 this tab reads Unusual Whales\u2019 PAID options alert feed. To turn it back on: set UW_API_KEY and clear UW_ENABLED=false in Render.',
   },
   'lf.intro': {
     vi: 'Alert quyền chọn đáng chú ý toàn thị trường từ Unusual Whales (REST), mới nhất ở trên, làm mới vài giây một lần. Đây là ALERT UW đã lọc sẵn — một dòng có thể gộp nhiều lệnh khớp. Muốn thấy từng lệnh như màn UW thì chọn "Từng lệnh".',

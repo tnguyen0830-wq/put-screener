@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { uwConfigured, uwGet, UwError } from './unusualwhales';
+import { uwConfigured, uwGet, UwError, uwOffReason } from './unusualwhales';
 import { trackedSymbols } from './insiders';
 import { inMarketHours } from './alerts';
 
@@ -146,7 +146,7 @@ export async function syncOptionFlow(force = false): Promise<OptionFlowRun> {
       chunks: 0,
       seen: 0,
       saved: 0,
-      error: 'UW_API_KEY chưa được cấu hình',
+      error: uwOffReason() ?? '',
       skipped: null,
     };
     return lastRun;
