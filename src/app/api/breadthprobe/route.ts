@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { uwGet, uwConfigured, UwError } from '@/lib/unusualwhales';
+import { uwGet, uwConfigured, UwError, uwOffReason } from '@/lib/unusualwhales';
 import { ttConfigured } from '@/lib/tastytrade';
 import { fetchDxQuoteToken } from '@/lib/dxtoken';
 import { dxHandshake, BREADTH_CANDIDATES, CONTROL_SYMBOL, CONTROL_SYMBOLS } from '@/lib/dxprobe';
@@ -88,7 +88,7 @@ const UW_MARKET = [
 ];
 
 async function probeUw() {
-  if (!uwConfigured()) return { skipped: 'UW_API_KEY chưa được cấu hình' as const };
+  if (!uwConfigured()) return { skipped: uwOffReason() ?? '' };
 
   const results: Record<string, any> = {};
   for (const path of UW_MARKET) {

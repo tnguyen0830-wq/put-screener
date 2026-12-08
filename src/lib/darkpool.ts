@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { uwConfigured, uwGet, UwError } from './unusualwhales';
+import { uwConfigured, uwGet, UwError, uwOffReason } from './unusualwhales';
 import { trackedSymbols } from './insiders';
 import { inMarketHours } from './alerts';
 
@@ -220,7 +220,7 @@ export async function syncDarkpool(force = false): Promise<DarkpoolRun> {
       symbolsChecked: 0,
       seen: 0,
       saved: 0,
-      errors: ['UW_API_KEY chưa được cấu hình'],
+      errors: [uwOffReason() ?? ''],
       skipped: null,
     };
     return lastRun;

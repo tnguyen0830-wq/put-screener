@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { uwConfigured, uwGet, UwError } from './unusualwhales';
+import { uwConfigured, uwGet, UwError, uwOffReason } from './unusualwhales';
 import { trackedSymbols } from './insiders';
 
 /**
@@ -237,7 +237,7 @@ export async function syncCongress(): Promise<CongressRun> {
   if (!uwConfigured()) {
     lastRun = {
       at: Date.now(), pagesRead: 0, seen: 0, saved: 0,
-      error: 'UW_API_KEY chưa được cấu hình', sampleKeys: null, samplePoliticianId: null,
+      error: uwOffReason() ?? '', sampleKeys: null, samplePoliticianId: null,
     };
     return lastRun;
   }

@@ -5,7 +5,7 @@ import { inMarketHours, tradingDay } from './alerts';
 import { ttConfigured } from './tastytrade';
 import { loadTtIvRanks } from './ttearnings';
 import { trackedSymbols } from './insiders';
-import { uwConfigured } from './unusualwhales';
+import { uwConfigured, uwOffReason } from './unusualwhales';
 import { uwMarketTide, uwTotalOptionsVolume } from './uwmarket';
 import {
   diffOrNull,
@@ -325,7 +325,7 @@ async function marketTideSeries(): Promise<Series[]> {
     { ...base, points: [], current: null, asOf: null, note },
   ];
 
-  if (!uwConfigured()) return empty('UW_API_KEY chưa được cấu hình');
+  if (!uwConfigured()) return empty(uwOffReason() ?? '');
 
   try {
     const points = await uwMarketTide();
